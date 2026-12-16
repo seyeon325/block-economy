@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 :root{ /* layout: one 16:9 stage centred in the window, every size in em of stage-width/80 */
-  --grass:#79A64D; --deep:#4E7A2E; --wood:#88603E; --mint:#35C8BA; --gold:#F2CA52; --cream:#F5F0E3; --soft:#FBF8F0; --dark:#30352F; --slot:#DDD5BF; --red:#D9634C; --blue:#5B8FC7; --mute:#6B6F68;
+  --grass:#79A64D; --deep:#4E7A2E; --wood:#88603E; --mint:#35C8BA; --gold:#F2CA52; --cream:#F5F0E3; --soft:#FBF8F0; --dark:#30352F; --slot:#DDD5BF; --red:#D9634C; --blue:#5B8FC7; --mute:#5A5E57; --woodT:#6E4A2C;
   --disp:'Jua','Noto Sans KR',sans-serif; --body:'Noto Sans KR','Malgun Gothic',sans-serif; --pix:'Press Start 2P','Courier New',monospace; color-scheme:light}
 html,body{height:100%;margin:0;background:#22261f;color:var(--dark);font-family:var(--body);font-weight:700;overflow:hidden}
 *{box-sizing:border-box} button{font:inherit;color:inherit;cursor:pointer}
@@ -80,12 +80,12 @@ button:focus-visible,[tabindex]:focus-visible{outline:.25em solid var(--mint);ou
 .msg{background:var(--dark);color:var(--gold);padding:.7em 1.2em;font-size:1.6em;text-align:center;font-family:var(--disp);font-weight:400}
 .row{display:flex;gap:1em;align-items:stretch}.grow{flex:1;min-width:0}.center{align-items:center;justify-content:center}
 .btn{background:var(--gold);border:.2em solid var(--dark);padding:.5em 1.2em;font-size:1.3em;box-shadow:0 .28em 0 var(--dark);font-family:var(--disp)}
-.btn:active{transform:translateY(.25em);box-shadow:none}.btn.g{background:var(--grass);color:#fff}.btn.w{background:#fff}
-.chip{display:inline-block;padding:.15em .7em;color:#fff;font-size:.9em}.c생산{background:var(--grass)}.c제작{background:var(--wood)}.c거래{background:var(--gold);color:var(--dark)}
+.btn:active{transform:translateY(.25em);box-shadow:none}.btn.g{background:var(--deep);color:#fff}.btn.w{background:#fff}
+.chip{display:inline-block;padding:.15em .7em;color:#fff;font-size:.9em}.c생산{background:var(--deep)}.c제작{background:var(--woodT)}.c거래{background:var(--gold);color:var(--dark)}
 .pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i,0)*.09s)}
 @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
 .shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-.5em)}75%{transform:translateX(.5em)}}
-.div{background:var(--grass);color:#fff;justify-content:center}
+.div{background:#5F8F3A;color:#fff;justify-content:center}
 .div::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5em;background:linear-gradient(var(--deep) 0 30%,var(--wood) 30%)}
 .div .tag{font-family:var(--pix);font-size:1.1em;display:flex;gap:1em;align-items:center}.div .tag i{font-style:normal;background:var(--dark);color:var(--gold);padding:.6em 1em}
 .div h1{font-size:5em}.div p{font-size:2em;margin:0;font-family:var(--disp);font-weight:400;line-height:1.35}
@@ -103,7 +103,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:.25em solid var(--mint);ou
 .flip>div{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
 .flip.on>div{transform:rotateY(180deg)}
 .flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border:.22em solid var(--dark);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3em}
-.flip .f{background:var(--slot)}.flip .f img{height:62%}.flip .f small{font-size:1em;color:var(--mute)}
+.flip .f{background:var(--slot)}.flip .f img{height:62%}.flip .f small{font-size:1em;color:var(--dark)}
 .flip .b{background:var(--dark);color:#fff;transform:rotateY(180deg);font-size:1.5em;padding:.4em;text-align:center}
 .flip .b b{color:var(--gold);font-family:var(--disp);font-weight:400;font-size:1.3em}.flip .b span{font-weight:500;font-size:.75em;line-height:1.4}
 .bars{display:grid;gap:.45em;flex:1;align-content:center}
@@ -136,7 +136,7 @@ button:focus-visible,[tabindex]:focus-visible{outline:.25em solid var(--mint);ou
 .node.off{filter:grayscale(1);opacity:.3}.chain .op{font-size:2.6em;color:var(--wood)}
 .vslots{display:flex;gap:.7em;justify-content:center}.vslots button{width:8em;background:var(--slot);border:.25em dashed var(--mute);padding:.4em;font-size:1.05em;display:flex;flex-direction:column;align-items:center;gap:.2em;min-height:9.6em}
 .vslots button.fill{border-style:solid;border-color:var(--dark);background:var(--soft)}.vslots img{width:5.4em}
-.check{display:flex;gap:.7em;justify-content:center;font-size:1.25em}.check span{padding:.3em .9em;border:.18em solid var(--dark);background:#fff}.check .ok{background:var(--grass);color:#fff}
+.check{display:flex;gap:.7em;justify-content:center;font-size:1.25em}.check span{padding:.3em .9em;border:.18em solid var(--dark);background:#fff}.check .ok{background:var(--deep);color:#fff}
 .can{display:flex;flex-wrap:wrap;gap:.5em;justify-content:center;font-size:1.05em}.can span{display:flex;align-items:center;gap:.3em;padding:.2em .6em;border:.16em solid var(--dark);background:#fff}.can img{width:2em}.can .x{background:#f6dcd5;border-color:var(--red)}
 .ex{display:grid;grid-template-columns:1.25fr 1fr;gap:1em;flex:1;min-height:0}.ex .sc{position:relative;border:.25em solid var(--dark);overflow:hidden}.ex .sc img{width:100%;height:100%;object-fit:cover}
 .ex .sc b{position:absolute;left:0;bottom:0;right:0;background:rgba(48,53,47,.92);color:#fff;padding:.5em 1em;font-size:1.4em}
@@ -146,16 +146,16 @@ button:focus-visible,[tabindex]:focus-visible{outline:.25em solid var(--mint);ou
 .opt{position:relative;width:16em;height:13em;background:var(--cream);color:var(--dark);border:.3em solid #1c1f1a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4em;font-size:1.25em;white-space:pre-line;text-align:center;transition:transform .15s}
 .opt:hover{transform:translateY(-.4em)}.opt i{position:absolute;left:0;top:0;font-style:normal;font-family:var(--pix);background:#1c1f1a;color:var(--gold);padding:.6em .7em;font-size:.8em}
 .opt img{width:6.5em}.opt.ox{font-size:7em;width:2.6em;height:2.2em;font-family:Arial,sans-serif}.opt.right{background:var(--gold);border-color:#fff;animation:pop .5s}.opt.dim{opacity:.35}
-.exp{background:var(--grass);color:#fff;padding:.6em 1em;font-size:1.5em;text-align:center;visibility:hidden}.exp.on{visibility:visible;animation:in .3s}
+.exp{background:var(--deep);color:#fff;padding:.6em 1em;font-size:1.5em;text-align:center;visibility:hidden}.exp.on{visibility:visible;animation:in .3s}
 .score{position:absolute;right:3em;top:1.8em;display:flex;gap:.6em}.score button{background:#1c1f1a;color:#fff;border:.18em solid var(--gold);padding:.3em .7em;font-size:1.05em}.score b{font-family:var(--pix);color:var(--gold);font-size:.8em}.score .win{background:var(--gold);color:var(--dark)}.score .win b{color:var(--dark)}
 .burst{position:absolute;width:1em;height:1em;pointer-events:none;animation:burst .8s ease-out forwards}@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
-.coins{display:flex;align-items:center;justify-content:center;gap:.7em;flex:1}.coinbox{width:11em;text-align:center;padding:.8em .4em;font-size:1.2em}.coinbox img{width:5em;margin:auto}.coinbox b{display:block;font-size:2.4em;font-family:var(--disp);font-weight:400}.coinbox.off{opacity:.45}
+.coins{display:flex;align-items:center;justify-content:center;gap:.7em;flex:1}.coinbox{width:11em;text-align:center;padding:.8em .4em;font-size:1.2em}.coinbox img{width:5em;margin:auto}.coinbox b{display:block;font-size:2.4em;font-family:var(--disp);font-weight:400}.coinbox.off{opacity:.6}
 .coins .sum{background:var(--dark);color:var(--gold);width:11em;text-align:center;padding:1em .4em}.coins .sum b{font-family:var(--pix);font-size:3.6em;display:block}.coins .sum span{color:#fff;font-size:1.3em}
-.ask{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2em;margin:auto 0}.ask.fill{flex:1;margin:0}.ask button{background:var(--soft);border:.22em solid var(--dark);font-size:1.7em;line-height:1.4;padding:1em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6em;white-space:pre-line}.ask img{width:6em}.c3{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;font-size:1.7em;text-align:center;line-height:1.4;white-space:pre-line;padding:1.2em .8em}.c3 img{width:6em}.c3 span{font-weight:500;font-size:.72em;color:var(--mute)}.c3 .chip{font-size:.8em}
+.ask{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2em;margin:auto 0}.ask.fill{flex:1;margin:0}.ask button{background:var(--soft);border:.22em solid var(--dark);font-size:1.7em;line-height:1.4;padding:1em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6em;white-space:pre-line}.ask img{width:6em}.c3{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;font-size:1.7em;text-align:center;line-height:1.4;white-space:pre-line;padding:1.2em .8em}.c3 img{width:6em}.c3 span{font-weight:500;font-size:.72em;color:var(--mute)}.c3 span.chip{font-size:.8em;color:#fff;font-weight:700}.c3 span.chip.c거래{color:var(--dark)}
 .know{display:flex;align-items:center;gap:2.5em;flex:1;justify-content:center}.know img{width:13em}.know b{display:block;font-size:2.9em;font-family:var(--disp);font-weight:400;margin-bottom:.3em}.know span{display:block;font-size:1.9em;color:var(--gold);line-height:1.55;white-space:pre-line}
 .rl{display:grid;grid-template-columns:1fr 1fr;gap:.5em 1em;flex:1;min-height:0}.rl>div{display:flex;align-items:center;gap:.4em;padding:.2em .8em;font-size:1.15em}.rl .slot{width:3.1em}.rl .o{border-color:var(--gold);background:var(--soft)}.rl .sp{flex:1}.rl i{font-style:normal;color:var(--wood);font-size:1.3em}
 .coinbox{color:var(--dark)}
-.ws{display:grid;grid-template-columns:1fr 1.5fr;gap:1em;flex:1;min-height:0}.ws ol{margin:0;padding:.6em 1em;list-style:none;display:grid;gap:.5em;font-size:1.45em;align-content:center}.ws li{display:flex;align-items:center;gap:.7em}.ws li i{font-style:normal;font-family:var(--pix);background:var(--dark);color:var(--gold);padding:.55em .6em;font-size:.6em}.ws .dr{position:relative;background:#fff;border:.25em solid var(--dark);display:grid;place-items:center;min-height:0}.ws .dr img{width:82%}.ws .dr b{position:absolute;left:0;top:0;background:var(--grass);color:#fff;padding:.4em 1em;font-size:1.2em}
+.ws{display:grid;grid-template-columns:1fr 1.5fr;gap:1em;flex:1;min-height:0}.ws ol{margin:0;padding:.6em 1em;list-style:none;display:grid;gap:.5em;font-size:1.45em;align-content:center}.ws li{display:flex;align-items:center;gap:.7em}.ws li i{font-style:normal;font-family:var(--pix);background:var(--dark);color:var(--gold);padding:.55em .6em;font-size:.6em}.ws .dr{position:relative;background:#fff;border:.25em solid var(--dark);display:grid;place-items:center;min-height:0}.ws .dr img{width:82%}.ws .dr b{position:absolute;left:0;top:0;background:var(--deep);color:#fff;padding:.4em 1em;font-size:1.2em}
 .ask small{color:var(--deep);font-size:.75em;visibility:hidden}.ask .on small{visibility:visible}
 </style>
 
@@ -211,7 +211,7 @@ init(el){$$('.ask button',el).forEach(b=>b.onclick=()=>{sfx.flip();b.classList.a
 S.push({cls:'dk',note:'"자원은 끝없이 있는 게 아니에요. 그래서 갖고 싶은 걸 다 가질 수는 없고, 무엇을 가질지 골라야 해요." 여권의 자원 채집 칸에 도장을 찍어 줍니다.',html:know('res_diamond','자원은 수가 정해져 있어요','모두가 원하는 만큼 가질 수 없어요 ▶ 희소성\n그래서 무엇을 가질지 골라야 해요 ▶ 선택')});
 S.push({cls:'div',min:15,note:'<b>15:05 · 미션 2 아이템 제작 (15분)</b><br>모둠마다 레시피 2장을 나눠 줍니다. 탐험대 레시피는 수업용으로 쉽게 바꾼 것이며 실제 게임과 다릅니다.',html:divider('MISSION 2','15:05 · 15분','아이템을 만들어라!','레시피를 보고<br>자원으로 아이템을 만들어요','item_bench')});
 
-S.push({note:'"레시피는 무엇을 몇 개 모으면 무엇이 되는지 알려 주는 종이예요. 밀 카드 3장을 모으면 빵 1개가 돼요." 수업용으로 쉽게 바꾼 레시피이며 실제 게임과 다르다는 점을 알려 줍니다.',html:`<h1>레시피가 뭘까요?</h1><div class="chain">${['+','+','▶'].map((op,k)=>`<div class="node pop" style="--i:${k*2}"><div class="slot">${ic('res_wheat')}</div>밀</div><span class="op">${op}</span>`).join('')}<div class="node gold pop" style="--i:7"><div class="slot">${ic('item_bread')}</div>빵 완성!</div></div><div class="msg" style="background:var(--wood);color:#fff">탐험대 레시피는 수업용으로 쉽게 바꾼 거예요 (실제 게임과 달라요)</div>${term('생산','자원으로 새로운 물건을 만드는 일')}`});
+S.push({note:'"레시피는 무엇을 몇 개 모으면 무엇이 되는지 알려 주는 종이예요. 밀 카드 3장을 모으면 빵 1개가 돼요." 수업용으로 쉽게 바꾼 레시피이며 실제 게임과 다르다는 점을 알려 줍니다.',html:`<h1>레시피가 뭘까요?</h1><div class="chain">${['+','+','▶'].map((op,k)=>`<div class="node pop" style="--i:${k*2}"><div class="slot">${ic('res_wheat')}</div>밀</div><span class="op">${op}</span>`).join('')}<div class="node gold pop" style="--i:7"><div class="slot">${ic('item_bread')}</div>빵 완성!</div></div><div class="msg" style="background:var(--woodT);color:#fff">탐험대 레시피는 수업용으로 쉽게 바꾼 거예요 (실제 게임과 달라요)</div>${term('생산','자원으로 새로운 물건을 만드는 일')}`});
 S.push({note:'레시피 종이와 같은 내용입니다. 오른쪽 직업은 2회차에 그 아이템을 맡는 직업이며, 오늘은 누구나 무엇이든 만들 수 있습니다. "내가 가진 카드 4장으로 만들 수 있는 게 있나요?"',html:`<h1>탐험대 레시피 12가지</h1><div class="rl">${Object.entries(ITEMS).map(([k,[n,r,j]])=>`<div class="panel">${Object.entries(r).flatMap(([x,q])=>Array(q).fill(x)).map(x=>`<div class="slot">${ic('res_'+x)}</div>`).join('')}<span class="sp"></span><i>▶</i><div class="slot o">${ic('item_'+k)}</div><b style="width:6.5em">${n}</b><span class="chip c${JOBS[j][1]}">${JOBS[j][0]}</span></div>`).join('')}</div>`});
 S.push({note:'위에서 만들 아이템을 고르면 필요한 재료 칸이 흐리게 보입니다. 아래 자원을 눌러 칸을 채우고 "만들기"를 누릅니다. 필요 없는 자원을 누르면 흔들립니다. "지금 가진 카드 4장으로 만들 수 있는 게 있나요?"',
 html:`<h1>제작대 <small style="font-size:.45em;color:var(--mute)">만들 아이템을 고르고 재료를 넣어요</small></h1><div class="rec" id="rec"></div><div class="craft"><div class="need" id="need"></div><span class="arrow">▶</span><div class="slot out" id="out"></div><div style="width:13em;font-size:1.3em;line-height:1.5" id="cinfo"></div></div><div class="inv" id="inv"></div>`,
@@ -232,7 +232,7 @@ S.push({note:'"자원을 얻는 사람, 자원으로 물건을 만드는 사람,
 S.push({note:'직업을 누르면 오른쪽에 하는 일이 나옵니다. 생산(초록)은 자원을 얻고, 제작(갈색)은 물건을 만들고, 상인(노랑)은 사고팝니다. "요리사 혼자서 빵을 만들 수 있을까요? 밀이 있어야 하죠!"',
 html:`<h1>직업 도감 <small style="font-size:.45em;color:var(--mute)">직업을 눌러 보세요</small></h1><div class="row grow" style="min-height:0"><div class="jobs" id="jl"></div><div class="panel jd" id="jd"></div></div>`,
 init(el){const show=k=>{const j=JOBS[k];$$('#jl button',el).forEach(b=>b.classList.toggle('sel',b.dataset.k===k));const mk=[...j[3].map(r=>['res_'+r,RES[r][0]]),...j[4].map(i=>['item_'+i,ITEMS[i][0]])];$('#jd',el).innerHTML=`<div class="top pop">${ic('job_'+k)}<div><span class="chip c${j[1]}">${j[1]} 직업</span><h2>${j[0]}</h2><small>최대 ${j[6]}명</small></div></div><div style="font-size:1.25em">${j[2]}</div><small>${k==='merchant'?'하는 일':j[1]==='생산'?'얻을 수 있어요':'만들 수 있어요'}</small><div class="mk">${mk.length?mk.map(([i],x)=>`<div class="slot pop" style="--i:${x}">${ic(i)}</div>`).join(''):`<div class="slot">${ic('coin')}</div>`}</div><div>${mk.length?mk.map(m=>m[1]).join(', '):'자원 구매, 상품 판매, 교환'}</div><small>함께하면 좋은 직업</small><div>${j[5]}</div>`};
-$('#jl',el).innerHTML=Object.entries(JOBS).map(([k,j])=>`<button data-k="${k}" style="border-color:${j[1]==='생산'?'var(--grass)':j[1]==='제작'?'var(--wood)':'var(--gold)'}">${ic('job_'+k)}${j[0]}</button>`).join('');$$('#jl button',el).forEach(b=>b.onclick=()=>{sfx.flip();show(b.dataset.k)});show('farmer')}});
+$('#jl',el).innerHTML=Object.entries(JOBS).map(([k,j])=>`<button data-k="${k}" style="border-color:${j[1]==='생산'?'var(--deep)':j[1]==='제작'?'var(--woodT)':'var(--gold)'}">${ic('job_'+k)}${j[0]}</button>`).join('');$$('#jl button',el).forEach(b=>b.onclick=()=>{sfx.flip();show(b.dataset.k)});show('farmer')}});
 
 S.push({note:'탭을 눌러 세 가지 예를 봅니다. "생산 직업이 없다면?"을 누르면 앞쪽이 흐려지고 물건을 만들 수 없게 됩니다. "그럴 땐 다른 마을과 거래해요."',
 html:`<h1>함께 일해요</h1><div class="tabs" id="ct"></div><div class="chain" id="cc"></div><div class="row center"><button class="btn w" id="cx">생산 직업이 없다면?</button><div class="msg grow" id="cm" style="font-size:1.3em"></div></div><div id="ctm"></div>`,
